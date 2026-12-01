@@ -39,18 +39,18 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-md px-4 pt-12 sm:pt-20">
       <h1 className="text-3xl font-semibold tracking-tight">Split the Bill</h1>
-      <p className="mt-2 text-stone-600">
+      <p className="mt-2 text-stone-600 dark:text-stone-400">
         Enter the bill, pick a tip, and see what each person owes.
       </p>
 
-      <div className="mt-8 space-y-7 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
+      <div className="mt-8 space-y-7 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-800">
         {/* Bill amount */}
         <div>
-          <label htmlFor="bill" className="block text-sm font-medium text-stone-700">
+          <label htmlFor="bill" className="block text-sm font-medium text-stone-700 dark:text-stone-300">
             Bill amount
           </label>
           <div className="relative mt-2">
-            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-stone-400">
+            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-stone-400 dark:text-stone-500">
               $
             </span>
             <input
@@ -62,14 +62,14 @@ export default function Home() {
               placeholder="0.00"
               value={bill}
               onChange={(e) => setBill(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 py-2.5 pl-7 pr-3 text-lg tabular-nums outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+              className="w-full rounded-lg border border-stone-300 py-2.5 pl-7 dark:border-stone-700 pr-3 text-lg tabular-nums outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
             />
           </div>
         </div>
 
         {/* Tip */}
         <fieldset>
-          <legend className="text-sm font-medium text-stone-700">Tip</legend>
+          <legend className="text-sm font-medium text-stone-700 dark:text-stone-300">Tip</legend>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {TIP_OPTIONS.map((option) => {
               const selected = !usingCustomTip && tipPercent === option;
@@ -86,7 +86,7 @@ export default function Home() {
                     "rounded-lg py-2.5 font-medium transition-colors " +
                     (selected
                       ? "bg-emerald-700 text-white"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200")
+                      : "bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700")
                   }
                 >
                   {option}%
@@ -105,7 +105,7 @@ export default function Home() {
                 "min-w-0 rounded-lg border px-1 py-2.5 text-center outline-none focus:ring-2 focus:ring-emerald-600/20 " +
                 (usingCustomTip
                   ? "border-emerald-600"
-                  : "border-stone-300 focus:border-emerald-600")
+                  : "border-stone-300 focus:border-emerald-600 dark:border-stone-700")
               }
             />
           </div>
@@ -113,14 +113,14 @@ export default function Home() {
 
         {/* Number of people */}
         <div>
-          <span className="block text-sm font-medium text-stone-700">People</span>
+          <span className="block text-sm font-medium text-stone-700 dark:text-stone-300">People</span>
           <div className="mt-2 flex items-center gap-3">
             <button
               type="button"
               aria-label="Remove a person"
               onClick={() => setPeople(Math.max(1, people - 1))}
               disabled={people === 1}
-              className="h-11 w-11 rounded-lg bg-stone-100 text-xl text-stone-700 hover:bg-stone-200 disabled:opacity-40"
+              className="h-11 w-11 rounded-lg bg-stone-100 text-xl text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700 disabled:opacity-40"
             >
               −
             </button>
@@ -131,7 +131,7 @@ export default function Home() {
               type="button"
               aria-label="Add a person"
               onClick={() => setPeople(people + 1)}
-              className="h-11 w-11 rounded-lg bg-stone-100 text-xl text-stone-700 hover:bg-stone-200"
+              className="h-11 w-11 rounded-lg bg-stone-100 text-xl text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
             >
               +
             </button>
@@ -164,7 +164,7 @@ export default function Home() {
       <button
         type="button"
         onClick={reset}
-        className="mt-4 w-full rounded-lg py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-200/60"
+        className="mt-4 w-full rounded-lg py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-200/60 dark:text-stone-400 dark:hover:bg-stone-800"
       >
         Reset
       </button>

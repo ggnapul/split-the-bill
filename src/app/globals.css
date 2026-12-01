@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
-/* Light theme only. There is no dark mode in this app. */
+/* Light colors by default. */
 :root {
   --background: #f6f5f1;
   --foreground: #1c1b19;
   color-scheme: light;
+}
+
+/* Dark colors when the device is set to dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141413;
+    --foreground: #ecebe7;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
